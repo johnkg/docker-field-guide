@@ -1,0 +1,6 @@
+# keep LF in the repo so diffs don't flip line endings between Windows and the Pages runner
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

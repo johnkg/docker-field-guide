@@ -1,0 +1,12 @@
+# build output (node tools/build-artifact.js)
+dist/
+_site/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+node_modules/

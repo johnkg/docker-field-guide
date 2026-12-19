@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docker Field Guide</title>
+  <meta name="description" content="Visual Docker tips, tricks, commands and techniques from beginner to advanced, with step-through animations and a simulated Docker CLI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <button id="menu" class="icon-btn" type="button" aria-label="Lessons menu">☰</button>
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">dk</span> Docker Field Guide</a>
+    <nav class="top-r">
+      <a href="#/play">Playground</a>
+      <a href="#/lab">Visual Lab</a>
+      <button id="theme" class="chip" type="button">◐ Auto</button>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Lessons">
+      <input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off">
+      <div class="levels" role="group" aria-label="Level filter">
+        <button type="button" data-level="all">All</button>
+        <button type="button" data-level="b">Beginner</button>
+        <button type="button" data-level="i">Intermediate</button>
+        <button type="button" data-level="a">Advanced</button>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+  <!-- engine -->
+  <script src="js/core.js"></script>
+  <script src="js/player.js"></script>
+  <!-- visual primitives -->
+  <script src="js/visuals/lifecycle.js"></script>
+  <script src="js/visuals/layers.js"></script>
+  <script src="js/visuals/flow.js"></script>
+  <script src="js/visuals/timeline.js"></script>
+  <script src="js/visuals/terminal.js"></script>
+  <script src="js/visuals/mounts.js"></script>
+  <!-- hands-on sandbox (simulated docker CLI) -->
+  <script src="js/sandbox.js"></script>
+  <script src="js/lab.js"></script>
+  <!-- curriculum + lessons (add one script tag per written lesson, under its track) -->
+  <script src="lessons/manifest.js"></script>
+  <!-- lessons/basics/*.js -->
+  <script src="lessons/basics/basics-image-container.js"></script>
+  <script src="lessons/basics/basics-lifecycle.js"></script>
+  <script src="lessons/basics/basics-run-vs-start.js"></script>
+  <script src="lessons/basics/basics-detached.js"></script>
+  <script src="lessons/basics/basics-stop-vs-kill.js"></script>
+  <script src="lessons/basics/basics-rm-flag.js"></script>
+  <script src="lessons/basics/basics-ps-logs-inspect.js"></script>
+  <!-- lessons/images/*.js -->
+  <script src="lessons/images/img-layer-cache-order.js"></script>
+  <script src="lessons/images/img-dockerignore.js"></script>
+  <script src="lessons/images/img-tags-digests.js"></script>
+  <!-- lessons/storage/*.js -->
+  <script src="lessons/storage/st-ephemeral.js"></script>
+  <script src="lessons/storage/st-volume-vs-bind.js"></script>
+  <!-- lessons/net/*.js -->
+  <script src="lessons/net/net-publish.js"></script>
+  <script src="lessons/net/net-localhost.js"></script>
+  <!-- lessons/compose/*.js -->
+  <script src="lessons/compose/cmp-up-down.js"></script>
+  <script src="lessons/compose/cmp-file-basics.js"></script>
+  <script src="lessons/compose/cmp-depends-healthy.js"></script>
+  <!-- lessons/prod/*.js -->
+  <script src="lessons/prod/prod-prune.js"></script>
+  <script src="lessons/prod/prod-build-secrets.js"></script>
+  <!-- app shell (last) -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -29,7 +29,9 @@ DKG.visual('terminal', {
           if (l.t === 'cmd') {
             const row = line(l, ''), span = row.lastChild;
             ctx.out.append(row);
+            row.classList.add("typing");
             for (const ch of l.text) { if (token !== ctx.token) return; span.textContent += ch; await DKG.sleep(18); }
+            row.classList.remove("typing");
             await DKG.sleep(160);
           } else { ctx.out.append(line(l, l.text)); await DKG.sleep(60); }
           ctx.out.scrollTop = ctx.out.scrollHeight;

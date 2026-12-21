@@ -62,6 +62,7 @@
         h('p', { class: 'eyebrow' }, 'Tips · tricks · commands · techniques'),
         h('h1', null, 'Docker ', h('span', { class: 'amp' }, 'Field'), h('br'), 'Guide'),
         h('p', { class: 'lede' }, 'From your first docker run to hardened multi-stage builds. Every lesson shows the difference with a step-through animation, and the hands-on ones give you a simulated Docker CLI to try it yourself.'),
+        overview(),
         h('div', { class: 'cta' }, h('a', { class: 'btn', href: '#/lesson/basics-lifecycle' }, 'Start with the lifecycle →'), h('a', { class: 'btn ghost', href: '#/play' }, 'Open the playground')),
         h('div', { class: 'stats' },
           stat(total, 'lessons planned'), stat(ready, 'written'), stat(DKG.manifest.filter((m) => m.interactive).length, 'hands-on'), stat(DKG.tracks.length, 'tracks'), stat(Object.keys(DKG.visuals).length, 'visual types'))),
@@ -78,9 +79,33 @@
     buildNav();
   }
   function stat(n, l) { return h('div', { class: 'stat' }, h('b', null, n), h('span', null, l)); }
+  // Shared line drawings for the roadmap and the build/run overview.
+  const drawings = {
+    basics: 'M2 7 12 2l10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10',
+    images: 'M2 7 12 2l10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    storage: 'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0',
+    net: 'M8 2h8v6H8z M2 16h7v6H2z M15 16h7v6h-7z M12 8v4 M5 16v-4h14v4',
+    compose: 'M2 3h8v8H2z M14 3h8v8h-8z M8 15h8v7H8z',
+    prod: 'M12 2 3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6'
+  };
+  function trackIcon(id) {
+    return h('span', { class: 'track-icon', html: `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${drawings[id]}"/></svg>` });
+  }
+
+  function overview() {
+    const file = `<path fill="var(--surface)" d="M25 9h43l18 18v65H25z"/><path d="M68 9v18h18M36 40h37M36 52h20M36 64h37M36 76h28"/>`;
+    const stack = [28, 13, -2].map((y, i) => `<g transform="translate(0 ${y})"><path fill="var(--accent-soft)" d="M8 34l48 22 48-22v9L56 65 8 43z"/><path fill="var(--surface)" d="M8 34l48-22 48 22-48 22z"/><path fill="currentColor" opacity="${.12 + .13*i}" d="M8 34l48-22 48 22-48 22z"/></g>`).join('');
+    const crates = [0, 45].map(y => `<g transform="translate(0 ${y})"><rect x="11" y="9" width="90" height="37" rx="6" fill="var(--violet-soft)"/><path d="M22 18v19m9-19v19m9-19v19m9-19v19m9-19v19"/><circle cx="81" cy="27" r="11" fill="currentColor"/><path d="M78 22v10l8-5z" stroke="none" fill="var(--surface)"/></g>`).join('');
+    const stage = (art, name) => h('div', {class:'build-stage'},
+      h('div', {html:`<svg aria-hidden="true" viewBox="0 0 112 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`}), name);
+    const arrow = name => h('div', {class:'build-arrow'}, name);
+    return h('div', {class:'build-map', role:'img', 'aria-label':'Build a Dockerfile into an image. Run the same image twice to create two separate containers.'},
+      stage(file, 'Dockerfile'), arrow('build'), stage(stack, 'Image'), arrow('run × 2'), stage(crates, 'Containers'));
+  }
+
   function board() {
     return h('div', { class: 'board' }, DKG.tracks.map((t) => h('article', { class: 'bd-track' },
-      h('header', null, h('h3', null, t.name), h('p', null, t.blurb)),
+      h('header', null, h('h3', null, trackIcon(t.id), t.name), h('p', null, t.blurb)),
       h('div', { class: 'bd-cols' }, ['b', 'i', 'a'].map((l) => {
         const ls = DKG.manifest.filter((m) => m.track === t.id && m.level === l);
         return h('div', { class: 'bd-col' }, h('h4', null, LEVELS[l], h('small', null, ls.length)),

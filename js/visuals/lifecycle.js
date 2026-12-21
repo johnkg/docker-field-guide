@@ -56,7 +56,7 @@
         const d = 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2;
         g.append(svgEl('path', { d, 'marker-end': 'url(#' + id + ')', ...(L.both ? { 'marker-start': 'url(#' + id + ')' } : {}) }));
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, side = L.side;
-        const t = svgEl('text', { x: side === 'l' ? mx - 8 : side === 'r' ? mx + 8 : mx, y: side === 't' ? my - 8 : my + 4, 'text-anchor': side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle' });
+        const t = svgEl('text', { x: side === 'l' ? mx - 8 : side === 'r' ? mx + 8 : mx, y: side === 't' ? my - 8 : key === 'rx' ? my - 16 : my + 4, 'text-anchor': side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle' });
         t.textContent = L.label; g.append(t);
         svg.append(g);
         lines[key] = { g, d, rev: 'M' + x2 + ' ' + y2 + 'L' + x1 + ' ' + y1 };
@@ -107,16 +107,22 @@
           el.lastChild.textContent = c.note || '';
         });
 
-      for (const key in ctx.lines) ctx.lines[key].g.classList.remove('hot');
+      for (const key in ctx.lines) {
+        const g = ctx.lines[key].g;
+        g.classList.remove('hot');
+        g.querySelector('text').textContent = LINES[key].label;
+      }
       if (ctx.dot) { ctx.dot.remove(); ctx.dot = null; }
       const hot = state.hot && CMD[state.hot];
       if (hot) {
         const L = ctx.lines[hot[0]];
         L.g.classList.add('hot');
+        L.g.querySelector('text').textContent = { restart: (state.cmd || '').includes('restart ') ? 'restart' : 'start', rmf: 'rm -f' }[state.hot] || state.hot;
         if (opt.animate) {
           const dot = svgEl('circle', { r: '6', class: 'lc-dot' });
-          dot.append(svgEl('animateMotion', { dur: '0.8s', repeatCount: '1', fill: 'freeze', path: hot[1] > 0 ? L.d : L.rev }));
+          dot.append(svgEl('animateMotion', { begin: 'indefinite', dur: '0.8s', repeatCount: '1', fill: 'freeze', path: hot[1] > 0 ? L.d : L.rev }));
           L.g.append(dot); ctx.dot = dot;
+          dot.firstChild.beginElement();
         }
       }
       ctx.banner.hidden = !state.cmd;

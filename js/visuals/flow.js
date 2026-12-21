@@ -68,10 +68,11 @@
         }
         if (e.s === 'pulse' && opt.animate) {
           const dot = svgEl('circle', { r: '5', class: 'fl-dot' });
-          dot.append(svgEl('animateMotion', { dur: '0.9s', repeatCount: '1', fill: 'freeze', path: d }));
+          dot.append(svgEl('animateMotion', { begin: 'indefinite', dur: '0.9s', repeatCount: '1', fill: 'freeze', path: d }));
           g.append(dot);
         }
         ctx.edges.append(g);
+        g.querySelector('animateMotion')?.beginElement();
       });
     }
   });
